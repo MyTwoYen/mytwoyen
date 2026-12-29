@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{{- $section := .Section | default "home" }}
+{{- if eq $section "posts" }}{{ $section = "blog" }}{{ end }}
+{{- if .IsHome }}{{ $section = "home" }}{{ end }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="dark">
+<head>
+    {{- partial "head.html" . }}
+</head>
+<body class="section-{{ $section }}{{ if ne .Kind "page" }} list{{ end }}" id="top">
+    <div class="lcars-rail" aria-hidden="true">
+        <div class="rail-block rail-mark"></div>
+        <div class="rail-block rail-elbow"></div>
+        <div class="rail-block rail-code">MTY·01</div>
+        <div class="rail-block rail-fill"></div>
+        <div class="rail-block rail-code">FUK·33.59</div>
+    </div>
+    <div class="lcars-shell">
+        {{ partial "header.html" . }}
+        <main class="main">
+            {{- block "main" . }}{{ end }}
+        </main>
+        {{ partial "footer.html" . }}
+    </div>
+</body>
+</html>

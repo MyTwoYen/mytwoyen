@@ -7,7 +7,9 @@ theme = "PaperMod"
 pagerSize = 10
 
 [params]
-defaultTheme = "auto"
+defaultTheme = "dark"
+disableThemeToggle = true
+description = "My two yen on life — Brian Waters, forensic toxicologist in Fukuoka, Japan, on science, Japan, baseball, and Star Trek."
 ShowReadingTime = true
 ShowShareButtons = true
 ShowPostNavLinks = true

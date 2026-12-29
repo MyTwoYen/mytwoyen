@@ -1,5 +1,8 @@
 +++
-date = '2026-10-26T14:21:50+09:00'
-draft = true
 title = 'Japan'
+draft = false
 +++
+
+Life in Onojo, Fukuoka, as a longtime resident rather than a visitor: commutes, konbini, seasons, bureaucracy, and the occasional adventure that comes from living between two cultures.
+
+*(Placeholder — Brian to edit.)*
