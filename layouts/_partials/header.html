@@ -1,0 +1,30 @@
+<header class="header lcars-header">
+    <div class="header-bar" aria-hidden="true"></div>
+    <nav class="nav">
+        <div class="logo">
+            <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">
+                <svg class="yen-mark" viewBox="0 0 64 40" width="44" height="28" aria-hidden="true" focusable="false">
+                    <circle cx="24" cy="20" r="16" fill="none" stroke="var(--accent)" stroke-width="3"/>
+                    <circle cx="42" cy="20" r="16" fill="none" stroke="var(--second)" stroke-width="3"/>
+                </svg>
+                <span class="wordmark">{{ site.Title }}</span>
+            </a>
+            <span class="stardate" id="stardate" aria-label="Stardate"></span>
+        </div>
+        <ul id="menu" class="lcars-nav">
+            {{- range $i, $item := site.Menus.main }}
+            {{- $active := or ($.IsMenuCurrent "main" $item) ($.HasMenuCurrent "main" $item) }}
+            <li>
+                <a href="{{ $item.URL | relLangURL }}" title="{{ $item.Name }}"{{ if $active }} class="active" aria-current="page"{{ end }}>
+                    <span class="nav-num">{{ printf "%02d" (add $i 1) }}-</span>{{ $item.Name }}
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+    </nav>
+</header>
+<script>
+(function(){var d=new Date(),start=new Date(d.getFullYear(),0,0),doy=Math.floor((d-start)/864e5);
+var sd=(d.getFullYear()-1900)*1000+doy*2.7;var el=document.getElementById('stardate');
+if(el)el.textContent='STARDATE '+sd.toFixed(1);})();
+</script>
